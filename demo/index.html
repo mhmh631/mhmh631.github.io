@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مستودعات شركة الخير — Demo</title>
+<style>
+:root{--g:#1e7b4d;--g2:#165f3b;--bg:#f4f7f5;--card:#fff;--text:#173126;--muted:#718078;--line:#e5ece8;--red:#d9534f;--amber:#c88a16;--blue:#3178c6}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eaf5ef,#f8fbf9)}
+.login-card{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 20px 60px #17312618;text-align:center}
+.logo{width:68px;height:68px;margin:auto;border-radius:20px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}
+.login h1{margin:18px 0 6px}.login p{color:var(--muted);margin:0 0 24px}.field{text-align:right;margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;outline:none}.field input:focus{border-color:var(--g);box-shadow:0 0 0 3px #1e7b4d18}
+.primary{width:100%;border:0;border-radius:12px;padding:13px;background:var(--g);color:#fff;font-weight:700;cursor:pointer}.hint{font-size:12px;color:var(--muted);margin-top:16px}
+.app{display:none;min-height:100vh}.side{position:fixed;right:0;top:0;bottom:0;width:245px;background:#fff;border-left:1px solid var(--line);padding:22px 16px;z-index:3}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 24px;border-bottom:1px solid var(--line)}.brand .mini{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}.brand b{font-size:14px}.brand span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.nav{padding-top:18px}.nav button{width:100%;border:0;background:none;text-align:right;padding:11px 12px;border-radius:10px;color:#53645b;cursor:pointer;margin:2px 0}.nav button.active,.nav button:hover{background:#eaf5ef;color:var(--g);font-weight:700}.logout{position:absolute;bottom:20px;right:16px;left:16px;background:#fff3f2!important;color:var(--red)!important}
+.main{margin-right:245px;padding:22px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.top h2{margin:0;font-size:23px}.user{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:12px}.avatar{width:34px;height:34px;border-radius:10px;background:#dcefe5;color:var(--g);display:grid;place-items:center;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.kpi small{color:var(--muted)}.kpi strong{display:block;font-size:28px;margin-top:8px}.kpi .delta{font-size:11px;color:var(--g);margin-top:7px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.panel h3{margin:0 0 15px;font-size:15px}.bars{height:190px;display:flex;align-items:end;gap:13px;padding:15px 4px 0}.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--muted)}.bar i{display:block;width:100%;max-width:38px;border-radius:7px 7px 2px 2px;background:var(--g)}
+.rows{display:grid;gap:10px}.row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#f8faf9;border-radius:10px}.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#eaf5ef;color:var(--g)}.tag.warn{background:#fff5df;color:var(--amber)}.tag.red{background:#fff0ef;color:var(--red)}
+.section{display:none}.section.active{display:block}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.table{width:100%;border-collapse:collapse;min-width:680px}.table th,.table td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}.table th{background:#f8faf9;color:#65756d}.table tr:last-child td{border-bottom:0}.search{display:flex;gap:10px;margin-bottom:14px}.search input{flex:1;padding:12px;border:1px solid var(--line);border-radius:11px}.search button{border:0;background:var(--g);color:#fff;border-radius:11px;padding:0 18px}
+@media(max-width:900px){.side{width:76px;padding:18px 10px}.brand div:not(.mini),.brand b,.brand span,.nav button span{display:none}.brand{justify-content:center}.nav button{text-align:center;font-size:18px}.main{margin-right:76px}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.main{padding:16px;margin-right:0;padding-top:78px}.side{top:0;bottom:auto;left:0;right:0;width:auto;height:62px;border-left:0;border-bottom:1px solid var(--line);display:flex;align-items:center}.brand{border:0;padding:0}.nav{display:flex;padding:0;margin-right:auto}.nav button{padding:8px}.logout{position:static!important;width:auto!important;background:none!important;padding:8px!important}.kpis{grid-template-columns:1fr 1fr}.top h2{font-size:18px}.user{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="login-card">
+    <div class="logo">خ</div>
+    <h1>مستودعات شركة الخير</h1>
+    <p>نسخة Demo Online — نظام إدارة المستودعات</p>
+    <div class="field"><label>اسم المستخدم</label><input id="user" value="admin" autocomplete="username"></div>
+    <div class="field"><label>كلمة المرور</label><input id="pass" type="password" value="123456" autocomplete="current-password"></div>
+    <button class="primary" onclick="login()">دخول إلى النظام</button>
+    <div class="hint">حساب العرض: admin / 123456</div>
+  </div>
+</div>
+
+<div id="app" class="app">
+<aside class="side">
+  <div class="brand"><div class="mini">خ</div><div><b>شركة الخير</b><span>إدارة المستودعات</span></div></div>
+  <nav class="nav">
+    <button class="active" onclick="show('dashboard',this)">▦ <span>الرئيسية</span></button>
+    <button onclick="show('warehouses',this)">▤ <span>المستودعات</span></button>
+    <button onclick="show('stock',this)">◈ <span>المخزون</span></button>
+    <button onclick="show('projects',this)">◫ <span>المشاريع</span></button>
+    <button onclick="show('tasks',this)">✓ <span>مهام الورشات</span></button>
+    <button onclick="show('reports',this)">▥ <span>التقارير</span></button>
+    <button onclick="show('notifications',this)">◉ <span>التنبيهات</span></button>
+    <button class="logout" onclick="location.reload()">⇥ <span>تسجيل الخروج</span></button>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top"><h2 id="title">لوحة التحكم</h2><div class="user"><div class="avatar">م</div><div><b>المدير العام</b><small style="display:block;color:#718078">admin</small></div></div></div>
+
+  <section id="dashboard" class="section active">
+    <div class="kpis">
+      <div class="kpi"><small>إجمالي المواد</small><strong>1,248</strong><div class="delta">+8.4% هذا الشهر</div></div>
+      <div class="kpi"><small>المستودعات</small><strong>6</strong><div class="delta">جميعها نشطة</div></div>
+      <div class="kpi"><small>الرصيد الإجمالي</small><strong>18,540</strong><div class="delta">وحدة مخزنية</div></div>
+      <div class="kpi"><small>مواد منخفضة</small><strong style="color:var(--amber)">27</strong><div class="delta" style="color:var(--amber)">تحتاج متابعة</div></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><h3>حركة المخزون — آخر 7 أيام</h3><div class="bars">
+        <div class="bar"><i style="height:65%"></i>سبت</div><div class="bar"><i style="height:82%"></i>أحد</div><div class="bar"><i style="height:55%"></i>اثنين</div><div class="bar"><i style="height:90%"></i>ثلاثاء</div><div class="bar"><i style="height:72%"></i>أربعاء</div><div class="bar"><i style="height:96%"></i>خميس</div><div class="bar"><i style="height:62%"></i>جمعة</div>
+      </div></div>
+      <div class="panel"><h3>تنبيهات مهمة</h3><div class="rows">
+        <div class="row"><span>حديد تسليح 16mm</span><span class="tag warn">منخفض</span></div>
+        <div class="row"><span>كابلات كهربائية</span><span class="tag red">نفد</span></div>
+        <div class="row"><span>طلب شراء #PR-1042</span><span class="tag">مراجعة</span></div>
+        <div class="row"><span>مهمة ورشة #T-208</span><span class="tag warn">متأخرة</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="warehouses" class="section">
+    <div class="search"><input placeholder="بحث عن مستودع..."><button>+ إضافة مستودع</button></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>الكود</th><th>المستودع</th><th>الموقع</th><th>المسؤول</th><th>الحالة</th></tr></thead><tbody>
+      <tr><td>WH-001</td><td>المستودع الرئيسي</td><td>المنطقة الصناعية</td><td>أحمد محمد</td><td><span class="tag">نشط</span></td></tr>
+      <tr><td>WH-002</td><td>مستودع المشاريع</td><td>موقع المشروع A</td><td>خالد علي</td><td><span class="tag">نشط</span></td></tr>
+      <tr><td>WH-003</td><td>مستودع الورش</td><td>الورشة المركزية</td><td>سالم حسن</td><td><span class="tag">نشط</span></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="stock" class="section">
+    <div class="search"><input placeholder="بحث بالاسم أو الباركود..."><button>+ حركة مخزون</button></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>المادة</th><th>الباركود</th><th>المستودع</th><th>الرصيد</th><th>الحد الأدنى</th><th>الحالة</th></tr></thead><tbody>
+      <tr><td>حديد تسليح 16mm</td><td>6281001001</td><td>الرئيسي</td><td>340</td><td>500</td><td><span class="tag warn">منخفض</span></td></tr>
+      <tr><td>أسلاك كهربائية 4mm</td><td>6281001002</td><td>الرئيسي</td><td>1,820</td><td>800</td><td><span class="tag">جيد</span></td></tr>
+      <tr><td>مواسير PVC 2in</td><td>6281001003</td><td>المشاريع</td><td>740</td><td>300</td><td><span class="tag">جيد</span></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="search"><input placeholder="بحث عن مشروع..."><button>+ مشروع جديد</button></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>المشروع</th><th>المدير</th><th>تاريخ البدء</th><th>المواد المصروفة</th><th>الحالة</th></tr></thead><tbody>
+      <tr><td>مشروع المجمع السكني A</td><td>محمد أحمد</td><td>2026/06/01</td><td>4,820</td><td><span class="tag">نشط</span></td></tr>
+      <tr><td>توسعة محطة المياه</td><td>خالد سالم</td><td>2026/07/15</td><td>2,160</td><td><span class="tag">نشط</span></td></tr>
+      <tr><td>مبنى الإدارة الجديد</td><td>أحمد علي</td><td>2026/03/10</td><td>7,340</td><td><span class="tag warn">متوقف</span></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="tasks" class="section"><div class="panel"><h3>مهام الورشات</h3><div class="rows">
+    <div class="row"><span>تركيب لوحة التحكم — مشروع A</span><span class="tag">قيد التنفيذ</span></div>
+    <div class="row"><span>صيانة المضخة رقم 4</span><span class="tag warn">متأخرة</span></div>
+    <div class="row"><span>إصلاح خط التغذية</span><span class="tag">جديدة</span></div>
+  </div></div></section>
+
+  <section id="reports" class="section"><div class="grid"><div class="panel"><h3>التقارير المتاحة</h3><div class="rows">
+    <div class="row"><span>تقرير حركة المخزون</span><span class="tag">عرض</span></div><div class="row"><span>تقرير استهلاك المشاريع</span><span class="tag">عرض</span></div><div class="row"><span>تقرير المواد منخفضة المخزون</span><span class="tag">عرض</span></div>
+  </div></div><div class="panel"><h3>ملخص الشهر</h3><p style="color:#718078">الوارد: <b style="color:#173126">12,840</b> وحدة</p><p style="color:#718078">الصادر: <b style="color:#173126">9,320</b> وحدة</p><p style="color:#718078">التحويلات: <b style="color:#173126">1,480</b> وحدة</p></div></div></section>
+
+  <section id="notifications" class="section"><div class="panel"><h3>التنبيهات</h3><div class="rows"><div class="row"><span>27 مادة وصلت للحد الأدنى</span><span class="tag warn">اليوم</span></div><div class="row"><span>3 طلبات شراء بانتظار الاعتماد</span><span class="tag">جديد</span></div><div class="row"><span>مهمة ورشة متأخرة</span><span class="tag red">مهم</span></div></div></div></section>
+</main>
+</div>
+<script>
+function login(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block'}
+function show(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const names={dashboard:'لوحة التحكم',warehouses:'المستودعات',stock:'المخزون',projects:'المشاريع',tasks:'مهام الورشات',reports:'التقارير',notifications:'التنبيهات'};document.getElementById('title').textContent=names[id]}
+</script>
+</body></html>
